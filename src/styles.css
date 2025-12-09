@@ -1,0 +1,77 @@
+/* --- Sidebar Styles --- */
+.sidebar {
+    -fx-background-color: #0F172A; /* Modern Deep Navy */
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8; /* Muted text color */
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1E293B; /* Slightly lighter on hover */
+    -fx-text-fill: white;
+}
+
+/* This class is for when a button is 'active' (clicked) - Add in Java! */
+.nav-button-active {
+    -fx-background-color: #2563EB; /* Bright Blue */
+    -fx-text-fill: white;
+    -fx-border-width: 0 0 0 4; /* Left border indicator */
+    -fx-border-color: white;
+}
+
+.logout-button {
+    -fx-background-color: #EF4444; /* Red */
+    -fx-background-radius: 50; /* Pill shape */
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #DC2626; /* Darker Red */
+}
+
+/* --- Dashboard Cards --- */
+.card {
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 10, 0, 0, 5);
+}
+
+.card-blue {
+    -fx-background-color: linear-gradient(to right, #3B82F6, #2563EB);
+}
+
+.card-green {
+    -fx-background-color: linear-gradient(to right, #10B981, #059669);
+}
+
+.card-orange {
+    -fx-background-color: linear-gradient(to right, #F59E0B, #D97706);
+}
+
+/* --- Table Styles --- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-border-color: #E2E8F0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #64748B;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E0F2FE; /* Light blue selection */
+    -fx-text-fill: black;
+}
