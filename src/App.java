@@ -9,11 +9,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         // Load your main FXML (the one with dashboard + records panes)
-        Parent root = FXMLLoader.load(getClass().getResource("main.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("Main.fxml"));
 
         Scene scene = new Scene(root);
         stage.setScene(scene);
-        stage.setTitle("My JavaFX App");
+        stage.setTitle("Employee Management System");
         stage.show();
     }
 
