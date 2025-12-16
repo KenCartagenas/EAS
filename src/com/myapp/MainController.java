@@ -1,81 +1,111 @@
 package com.myapp;
 
+import java.io.IOException;
+
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Button;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
-
-import java.io.IOException;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 public class MainController {
+    private EmployeeArray companyEmployees;
+    private Admin admin;
 
     @FXML
-    private StackPane contentArea; // This is the fx:id from your FXML
+    private BorderPane mainPane;
+    @FXML
+    private AnchorPane loginPane;
+    @FXML
+    private TextField idNumberText;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label dateLabel;
+    @FXML
+    private Label timeInLabel;
+    @FXML
+    private Label timeOutLabel;
+    @FXML
+    private Label departmentLabel;
+    @FXML
+    private Label statusLabel;
 
     @FXML
-    private AnchorPane dashboardPane; // The initial pane to manage visibility
+    private void initialize() {
+        companyEmployees = new EmployeeArray(1);
+        admin = new Admin();
+    }
 
-    // You can also get references to your buttons if needed, though not strictly necessary for the switch
     @FXML
-    private Button btnDashboard;
-    @FXML
-    private Button btnManage;
-    // ... other buttons
-
-    /**
-     * Handles the click event for all navigation buttons in the sidebar.
-     */
-    @FXML
-    private void handleNavClick(ActionEvent event) {
-        // 1. Determine which button was clicked
-        Button clickedButton = (Button) event.getSource();
-        String buttonId = clickedButton.getId();
-
-        // 2. Define the FXML file to load based on the button clicked
-        String fxmlFile = null;
-        if (buttonId.equals("btnDashboard")) {
-            // Dashboard is already loaded or is a special case
-            // In this setup, we just ensure only the dashboardPane is visible
-            contentArea.getChildren().clear();
-            contentArea.getChildren().add(dashboardPane);
+    private void handleEnterKey(ActionEvent event) {
+        String id = idNumberText.getText();
+        Employee currentEmployee = companyEmployees.searchEmployee(id);
+        System.out.println(companyEmployees);
+        if(id.equals(""))
             return;
-        } else if (buttonId.equals("btnManage")) {
-            fxmlFile = "/ManageView.fxml"; // Assuming you have a ManageView.fxml
-        } else if (buttonId.equals("btnRecords")) {
-            fxmlFile = "RecordsView.fxml"; // Assuming you have a RecordsView.fxml
-        } else if (buttonId.equals("btnHistory")) {
-            fxmlFile = "HistoryView.fxml"; // Assuming you have a HistoryView.fxml
+        if (!currentEmployee.id.equals("")) {
+            nameLabel.setText(currentEmployee.name);
+        } else {
+            nameLabel.setText("No matched id");
         }
-        
-        // You would also update the style of the buttons here
-        // e.g., to highlight the currently selected button.
+        PauseTransition pause = new PauseTransition(Duration.seconds(2));
+        pause.setOnFinished(e -> {
+            idNumberText.clear();
+            nameLabel.setText("");
+            dateLabel.setText("Date: ");
+            timeInLabel.setText("Time In: ");
+            timeOutLabel.setText("Time Out: ");
+            departmentLabel.setText("Department: ");
+            statusLabel.setText("Status: ");
+        });
+        pause.play();
+    }
 
-        // 3. Load the new FXML content and replace the StackPane's children
-        if (fxmlFile != null) {
-            try {
-                // Clear existing content
-                contentArea.getChildren().clear();
-                
-                // Load the new FXML file
-                Pane newView = FXMLLoader.load(getClass().getResource(fxmlFile));
-                
-                // Add the new view to the content area
-                contentArea.getChildren().add(newView);
-            } catch (IOException e) {
-                System.err.println("Failed to load FXML: " + fxmlFile);
-                e.printStackTrace();
+    @FXML
+    private void handleAdminBtn(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AdminLogin.fxml"));
+            Parent root = loader.load();
+
+            LogInController loginCtrl = loader.getController();
+            loginCtrl.setAdmin(admin);
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setScene(new Scene(root));
+            popupStage.showAndWait(); 
+
+            if (loginCtrl.isLoginSuccessful()) {
+                loadDashboard();
             }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
-    // Optional: Initialization logic to ensure the dashboard is the first view displayed
-    @FXML
-    private void initialize() {
-        // You might want to remove the dashboardPane from the contentArea's children
-        // and re-add it in handleNavClick to ensure consistent behavior, 
-        // but for your current FXML it's fine as a static child.
+    private void loadDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Dashboard.fxml"));
+            Pane newView = loader.load();
+            DashboardController dctrl = loader.getController();
+            dctrl.setMainController(this);
+            dctrl.setEmployeeData(companyEmployees);
+            mainPane.setCenter(newView);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void signOut() {
+        mainPane.setCenter(loginPane);
     }
 }

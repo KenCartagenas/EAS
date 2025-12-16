@@ -99,3 +99,11 @@
 .btn-delete:hover {
     -fx-background-color: #f7897c; /* Red */
 }
+
+.list-cell:odd {
+    -fx-background-color: #059669
+}
+
+.list-cell:even {
+    -fx-background-color: #bcffea
+}
