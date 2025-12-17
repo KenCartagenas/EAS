@@ -25,7 +25,7 @@ public class RegisterController {
     }
     
     private void initializeIdLabel() {
-        newIdLabel.setText("E" + (companyEmployees.numberOfEmployees + 1));
+        newIdLabel.setText("E" + (companyEmployees.idSize + 1));
     }
 
     @FXML

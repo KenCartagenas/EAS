@@ -90,4 +90,23 @@ public class ManageController {
             event.printStackTrace();
         }
     }
+
+    @FXML
+    private void handleDeleteEmployeePop(ActionEvent e) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Delete.fxml"));
+            Parent root = loader.load();
+
+            DeleteController delcrtl = loader.getController();
+            delcrtl.setEmployeeData(this.companyEmployees);
+
+            Stage popupStage = new Stage();
+            popupStage.initModality(Modality.APPLICATION_MODAL);
+            popupStage.setScene(new Scene(root));
+            popupStage.showAndWait(); 
+            refreshTable();
+        } catch (IOException event) {
+            event.printStackTrace();
+        }
+    }
 }

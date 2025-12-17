@@ -1,6 +1,9 @@
 package com.myapp;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
@@ -9,6 +12,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
@@ -20,6 +24,7 @@ import javafx.util.Duration;
 public class MainController {
     private EmployeeArray companyEmployees;
     private Admin admin;
+    private LogsList logs;
 
     @FXML
     private BorderPane mainPane;
@@ -39,34 +44,95 @@ public class MainController {
     private Label departmentLabel;
     @FXML
     private Label statusLabel;
+    @FXML
+    private RadioButton timeInRadio;
+    @FXML
+    private RadioButton timeOutRadio;
 
     @FXML
     private void initialize() {
         companyEmployees = new EmployeeArray(1);
         admin = new Admin();
+        logs = new LogsList();
     }
 
     @FXML
     private void handleEnterKey(ActionEvent event) {
+
+        // 1️⃣ Validate input FIRST
         String id = idNumberText.getText();
-        Employee currentEmployee = companyEmployees.searchEmployee(id);
-        System.out.println(companyEmployees);
-        if(id.equals(""))
+        if (id == null || id.isBlank())
             return;
-        if (!currentEmployee.id.equals("")) {
-            nameLabel.setText(currentEmployee.name);
-        } else {
+
+        // 2️⃣ Search once
+        Employee employee = companyEmployees.searchEmployee(id);
+        if (employee.name.equals("")) {
             nameLabel.setText("No matched id");
+            clearAfterDelay();
+            return;
         }
-        PauseTransition pause = new PauseTransition(Duration.seconds(2));
+
+        int logIndex = logs.searchLog(id);
+
+        // 3️⃣ TIME-IN logic
+        if (timeInRadio.isSelected()) {
+            // already timed in and not timed out yet
+            if (logIndex != -1)
+                return;
+
+            String timeIn = LocalDateTime.now()
+                    .format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+
+            Log newLog = new Log(
+                    employee.id,
+                    employee.name,
+                    employee.department,
+                    timeIn,
+                    "",
+                    "On Time");
+
+            logs.addLog(newLog);
+            updateUI(newLog);
+        }
+
+        // 4️⃣ TIME-OUT logic
+        else if (timeOutRadio.isSelected()) {
+            // must have an existing log
+            if (logIndex == -1)
+                return;
+
+            Log curr = logs.getAt(logIndex);
+            if (curr == null || !curr.timeOut.isEmpty())
+                return;
+
+            curr.timeOut = LocalDateTime.now()
+                    .format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+
+            updateUI(curr);
+        }
+
+        clearAfterDelay();
+    }
+
+    private void updateUI(Log log) {
+        nameLabel.setText(log.name);
+        dateLabel.setText("Date: " + LocalDate.now());
+        timeInLabel.setText("Time In: " + log.timeIn);
+        timeOutLabel.setText("Time Out: " + log.timeOut);
+        departmentLabel.setText("Department: " + log.department);
+        statusLabel.setText("Status: " + log.status);
+    }
+
+    private void clearAfterDelay() {
+        PauseTransition pause = new PauseTransition(Duration.seconds(5));
         pause.setOnFinished(e -> {
             idNumberText.clear();
             nameLabel.setText("");
-            dateLabel.setText("Date: ");
-            timeInLabel.setText("Time In: ");
-            timeOutLabel.setText("Time Out: ");
-            departmentLabel.setText("Department: ");
-            statusLabel.setText("Status: ");
+            dateLabel.setText("Date:");
+            timeInLabel.setText("Time In:");
+            timeOutLabel.setText("Time Out:");
+            departmentLabel.setText("Department:");
+            statusLabel.setText("Status:");
         });
         pause.play();
     }
@@ -82,7 +148,7 @@ public class MainController {
             Stage popupStage = new Stage();
             popupStage.initModality(Modality.APPLICATION_MODAL);
             popupStage.setScene(new Scene(root));
-            popupStage.showAndWait(); 
+            popupStage.showAndWait();
 
             if (loginCtrl.isLoginSuccessful()) {
                 loadDashboard();

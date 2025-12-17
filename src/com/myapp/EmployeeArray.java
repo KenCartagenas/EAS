@@ -4,6 +4,7 @@ public class EmployeeArray {
     Employee[] employees;
     int numberOfEmployees = 0;
     int capacity;
+    int idSize = 0;
 
     EmployeeArray(int capacity) {
         this.capacity = capacity;
@@ -31,18 +32,19 @@ public class EmployeeArray {
     }
 
     void addEmployee(String name, String department) {
-        Employee newEmployee = new Employee("E" + (numberOfEmployees + 1), name, department);
+        Employee newEmployee = new Employee("E" + (idSize + 1), name, department);
         System.out.println(newEmployee.id);
         if(numberOfEmployees >= capacity) {
             expand();
         }
         employees[numberOfEmployees] = newEmployee;
         numberOfEmployees++;
+        idSize++;
     }
 
     void deleteEmployee(String id) {
         for(int i = 0; i < numberOfEmployees; i++) {
-            if(employees[i].id == id) {
+            if(employees[i].id.equals(id)) {
                 for(int j = 0; j < (numberOfEmployees - i - 1); i++) {
                     employees[i + j] = employees[i + j + 1];
                 }

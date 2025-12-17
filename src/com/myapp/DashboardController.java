@@ -10,6 +10,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
@@ -34,6 +35,22 @@ public class DashboardController {
 
     public void setEmployeeData(EmployeeArray data) {
         this.companyEmployees = data;
+    }
+
+    @FXML
+    private Label totalEmployees;
+    @FXML
+    private Label onTime;
+    @FXML
+    private Label lates;
+    
+    private int onTimeCount = 0;
+    private int latesCount = 0;
+
+    private void loadDashboardStats() {
+        totalEmployees.setText(String.valueOf(companyEmployees.numberOfEmployees));
+        onTime.setText(String.valueOf(onTimeCount));
+        lates.setText(String.valueOf(latesCount));
     }
 
     @FXML
