@@ -25,7 +25,6 @@
                       <TableColumn fx:id="colName" prefWidth="200.0" text="Name" />
                         <TableColumn fx:id="colDepartment" prefWidth="150.0" text="Department" />
                         <TableColumn fx:id="colAtt" prefWidth="120.0" text="Total Attendance" />
-                        <TableColumn fx:id="colAbs" prefWidth="75.0" text="Absences" />
                         <TableColumn fx:id="colLates" prefWidth="75.0" text="Lates" />
                     </columns>
                      <columnResizePolicy>

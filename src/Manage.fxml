@@ -41,7 +41,6 @@
                         <TableColumn fx:id="namecol" prefWidth="148.66668701171875" text="Name" />
                         <TableColumn fx:id="deptcol" prefWidth="159.00003051757812" text="Department" />
                         <TableColumn fx:id="attcol" prefWidth="155.66668701171875" text="Total Attendance" />
-                        <TableColumn fx:id="abscol" prefWidth="137.0" text="Absences" />
                         <TableColumn fx:id="latescol" prefWidth="95.0" text="Lates" />
                     </columns>
                      <columnResizePolicy>

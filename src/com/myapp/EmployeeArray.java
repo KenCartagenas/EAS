@@ -73,7 +73,6 @@ class Employee {
     String name;
     String department;
     int attendance;
-    int absences;
     int late;
 
     Employee(String id, String name, String department) {
@@ -81,7 +80,6 @@ class Employee {
         this.name = name;
         this.department = department;
         attendance = 0;
-        absences = 0;
         late = 0;
     }
 }

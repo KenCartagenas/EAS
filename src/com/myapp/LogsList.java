@@ -25,6 +25,16 @@ public class LogsList {
         }
     }
 
+    int size() {
+        int count = 0;
+        Log curr = head;
+        while(curr != null) {
+            count++;
+            curr = curr.nextLog;
+        }
+        return count;
+    }
+
     void addLog(Log newLog) {
         if (head == null) {
             head = newLog;
@@ -58,7 +68,7 @@ public class LogsList {
             i++;
         }
 
-        return curr; // null if index out of bounds
+        return curr;
     }
 
     int searchLog(String id) {

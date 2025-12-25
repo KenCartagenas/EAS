@@ -29,8 +29,6 @@ public class ManageController {
     @FXML
     private TableColumn<Employee, Integer> attcol;
     @FXML
-    private TableColumn<Employee, Integer> abscol;
-    @FXML
     private TableColumn<Employee, Integer> latescol;
 
     private ObservableList<Employee> employeeList = FXCollections.observableArrayList();
@@ -41,7 +39,7 @@ public class ManageController {
     }
 
     private void loadEmployeesToTable() {
-        employeeList.clear(); // optional: clear old data
+        employeeList.clear();
         for (int i = 0; i < companyEmployees.numberOfEmployees; i++) {
             Employee e = companyEmployees.employees[i];
             if (e != null) employeeList.add(e);
@@ -50,16 +48,12 @@ public class ManageController {
 
     @FXML
     private void initialize() {
-        // Bind table columns to Employee fields
         idcol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().id));
         namecol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().name));
         deptcol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().department));
         attcol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().attendance).asObject());
-        abscol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().absences).asObject());
         latescol.setCellValueFactory(cellData -> new SimpleIntegerProperty(cellData.getValue().late).asObject());
 
-
-        // Set the ObservableList to the TableView
         employeeTable.setItems(employeeList);
     }
 

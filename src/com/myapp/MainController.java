@@ -3,6 +3,7 @@ package com.myapp;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 import javafx.animation.PauseTransition;
@@ -59,45 +60,49 @@ public class MainController {
     @FXML
     private void handleEnterKey(ActionEvent event) {
 
-        // 1️⃣ Validate input FIRST
         String id = idNumberText.getText();
         if (id == null || id.isBlank())
             return;
 
-        // 2️⃣ Search once
         Employee employee = companyEmployees.searchEmployee(id);
         if (employee.name.equals("")) {
-            nameLabel.setText("No matched id");
+            nameLabel.setText("No matching ID found");
             clearAfterDelay();
             return;
         }
 
         int logIndex = logs.searchLog(id);
 
-        // 3️⃣ TIME-IN logic
         if (timeInRadio.isSelected()) {
-            // already timed in and not timed out yet
             if (logIndex != -1)
                 return;
 
             String timeIn = LocalDateTime.now()
                     .format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 
+            String status;
+            LocalTime arrival = LocalTime.parse(timeIn);
+            LocalTime rightTime = LocalTime.parse("08:30:00");
+            if (arrival.isAfter(rightTime)) {
+                status = "Late";
+                employee.late++;
+            } else {
+                status = "On Time";
+                employee.attendance++;
+            }
             Log newLog = new Log(
                     employee.id,
                     employee.name,
                     employee.department,
                     timeIn,
                     "",
-                    "On Time");
+                    status);
 
             logs.addLog(newLog);
             updateUI(newLog);
         }
 
-        // 4️⃣ TIME-OUT logic
         else if (timeOutRadio.isSelected()) {
-            // must have an existing log
             if (logIndex == -1)
                 return;
 
@@ -165,6 +170,9 @@ public class MainController {
             DashboardController dctrl = loader.getController();
             dctrl.setMainController(this);
             dctrl.setEmployeeData(companyEmployees);
+            dctrl.setAdmin(admin);
+            dctrl.setLog(logs);
+            dctrl.loadDashboardStats();
             mainPane.setCenter(newView);
         } catch (IOException e) {
             e.printStackTrace();

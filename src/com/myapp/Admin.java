@@ -10,8 +10,7 @@ public class Admin {
         return false;
     }
 
-    void changeCredentials(String username, String password) {
+    void changeCredentials(String password) {
         this.password = password;
-        this.username = username;
     }
 }
